@@ -488,8 +488,8 @@ bool StitchAccumulator::pushReverse(const QImage &image, int delta,
   // Reverse input is reflected along the stitch axis, turning it into the same
   // forward composition; the finished buffer is reflected back at finish().
   const QImage reflected = axis_ == Axis::Vertical
-                               ? image.flipped(Qt::Vertical)
-                               : image.flipped(Qt::Horizontal);
+                               ? image.mirrored(false, true)
+                               : image.mirrored(true, false);
   const bool firstReverse = direction_ == Direction::None;
   if (firstReverse)
     reverseRgbaAxisInPlace(firstRgba_, width_, height_, axis_);
@@ -771,7 +771,7 @@ QImage StitchAccumulator::finish(QString &error) {
     }
   }
   if (direction_ == Direction::Reverse)
-    image = image.flipped(Qt::Horizontal);
+    image = image.mirrored(true, false);
   return image;
 }
 

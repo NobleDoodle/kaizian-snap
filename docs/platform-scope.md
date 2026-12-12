@@ -1,6 +1,6 @@
 # Platform scope: Wayland + Hyprland, on purpose
 
-Omasnap targets one platform: **Wayland, on Hyprland, on Omarchy.** This is
+Snap targets one platform: **Wayland, on Hyprland, on Kaizian.** This is
 not a starting point we intend to broaden into a general Linux screenshot
 tool. It is a deliberate choice that keeps the code small and lets it use
 real platform facilities instead of lowest-common-denominator
@@ -26,11 +26,11 @@ abstractions.
   Hyprland quirk, not a generic Wayland rule.
 - Hyprland's `no_screen_share` layer rule draws a black rectangle over the
   layer's full bounds in output captures, including transparent regions. Do not
-  apply it to Omasnap: the scrolling overlay needs to capture the live desktop
+  apply it to Snap: the scrolling overlay needs to capture the live desktop
   through its transparent region. Ordinary captures happen before the overlay
   maps and do not need an exclusion rule.
-- Notifications prefer `omarchy-notification-send` and fall back to
-  `OMARCHY_OCR_LANGS`/`OMASNAP_OCR_LANGS` conventions that assume an Omarchy
+- Notifications prefer `kaizian-notification-send` and fall back to
+  `KAIZIAN_OCR_LANGS`/`KAIZIAN_SNAP_OCR_LANGS` conventions that assume an Kaizian
   install (see `src/capture.cpp`, README's OCR section).
 
 ## What's actually generic, and why it can work elsewhere by accident
